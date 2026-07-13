@@ -4,7 +4,7 @@
 
 ## 技术栈
 
-- **前端**: Vue3 + Vite + Pinia + Axios + GSAP + SCSS
+- **前端**: Vue3 + Vite + Pinia + Vue Router + Axios + GSAP + SCSS
 - **后端**: Node.js + Express + MySQL + Multer + JWT
 
 ## 快速开始
@@ -13,6 +13,7 @@
 
 ```bash
 # 登录 MySQL 后执行建表脚本
+cd zzz-server
 mysql -u root -p < sql/init.sql
 
 # 初始化管理员账号 (admin / admin123)
@@ -38,6 +39,16 @@ cd zzz-front
 npm install
 npm run dev
 # → http://localhost:5173
+```
+
+### Mock 模式（无需后端）
+
+前端支持 Mock 数据模式，无需启动后端即可预览：
+
+```bash
+cd zzz-front
+# 修改 .env 文件，设置 VITE_USE_MOCK=true
+npm run dev
 ```
 
 ## 访问地址
@@ -73,6 +84,71 @@ npm run dev
 
 ```
 zzz/
-├── zzz-front/    # Vue3 前端
-└── zzz-server/   # Express 后端
+├── zzz-front/          # Vue3 前端
+│   ├── src/
+│   │   ├── views/      # 页面视图
+│   │   ├── components/ # 组件
+│   │   ├── api/        # API 接口
+│   │   ├── stores/     # 状态管理
+│   │   ├── router/     # 路由配置
+│   │   └── assets/     # 静态资源
+│   └── package.json
+├── zzz-server/         # Express 后端
+│   ├── src/
+│   │   ├── routes/     # 路由模块
+│   │   ├── middleware/ # 中间件
+│   │   ├── config/     # 配置文件
+│   │   └── utils/      # 工具函数
+│   ├── sql/            # 数据库脚本
+│   └── package.json
+└── README.md
+```
+
+## 页面功能
+
+| 页面 | 路径 | 说明 |
+|------|------|------|
+| 首页 | `/` | 轮播图、版本横幅、下载区、阵营展示、资讯预览 |
+| 角色列表 | `/characters` | 角色卡片展示，支持阵营筛选 |
+| 角色详情 | `/characters/:slug` | 角色档案、故事、技能、武器、关系网（黑白风格+粉色点缀） |
+| 资讯列表 | `/news` | 资讯卡片列表 |
+| 资讯详情 | `/news/:slug` | 资讯详情内容 |
+| 音擎列表 | `/weapons` | 武器/音擎展示 |
+| 管理后台 | `/admin/login` | 管理员登录和数据管理 |
+
+## 官方下载链接
+
+项目中的下载按钮已链接到米哈游官方下载地址：
+
+| 平台 | 链接 |
+|------|------|
+| PC下载 | https://download.mihoyo.com/zzz/pc/latest |
+| 安卓下载 | https://download.mihoyo.com/zzz/android/latest |
+| iOS下载 | https://apps.apple.com/cn/app/id6448017033 |
+| 云游戏 | https://cloud.mihoyo.com/zzz |
+
+## 设计风格
+
+- **角色详情页**: 黑白配色风格，粉色(#ff6b9d)作为强调色，与官方网站保持一致
+- **首页**: 深色背景配合霓虹蓝/紫/粉色点缀，赛博朋克风格
+- **动画效果**: GSAP实现滚动动画和页面切换效果，扫描线和故障特效
+
+## 开发说明
+
+### 前端环境变量
+
+```bash
+VITE_API_BASE_URL=http://localhost:3000/api  # 后端API地址
+VITE_USE_MOCK=true                            # 是否使用Mock数据
+```
+
+### 后端环境变量
+
+```bash
+PORT=3000                                    # 服务端口
+DB_HOST=localhost                            # 数据库地址
+DB_USER=root                                 # 数据库用户名
+DB_PASSWORD=                                 # 数据库密码
+DB_NAME=zzz_db                               # 数据库名称
+JWT_SECRET=your-secret-key                   # JWT密钥
 ```
