@@ -1,0 +1,68 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'animations';
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  background: $bg-primary;
+}
+
+body {
+  font-family: $font-body;
+  color: $text-primary;
+  background: $bg-primary;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+// 全局扫描线
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 1px,
+    rgba(0, 208, 255, 0.015) 1px, rgba(0, 208, 255, 0.015) 2px
+  );
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { font-family: inherit; }
+
+.section-title {
+  font-family: $font-display;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-style: italic;
+  transform: skewX($skew-angle);
+  color: $text-primary;
+  text-shadow: -3px 0 $neon-pink, 3px 0 $neon-blue;
+  letter-spacing: 0.05em;
+  margin-bottom: 2rem;
+}
+
+.section-cta {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.75rem 2rem;
+  border: 2px solid $neon-purple;
+  color: $neon-purple;
+  font-weight: 700;
+  transform: skewX(-6deg);
+  transition: all 0.3s;
+  &:hover {
+    background: $neon-purple;
+    color: #000;
+    @include neon-glow($neon-purple);
+  }
+}
+
+.section {
+  padding: 6rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}

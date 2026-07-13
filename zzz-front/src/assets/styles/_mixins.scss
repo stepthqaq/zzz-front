@@ -1,0 +1,84 @@
+@use 'variables' as *;
+
+// 霓虹发光描边
+@mixin neon-glow($color: $neon-blue, $size: 12px) {
+  box-shadow:
+    0 0 $size rgba($color, 0.6),
+    0 0 ($size * 2) rgba($color, 0.3),
+    inset 0 0 20px rgba($color, 0.05);
+  border: 2px solid $color;
+}
+
+// 扫描线纹理
+@mixin scanlines {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.15) 2px,
+      rgba(0, 0, 0, 0.15) 4px
+    );
+    z-index: 2;
+  }
+}
+
+// 颗粒噪点（CSS 纯实现，无需图片）
+@mixin noise-overlay($opacity: 0.06) {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: $opacity;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 128px;
+    mix-blend-mode: overlay;
+    z-index: 1;
+  }
+}
+
+// 胶片边框（录像碟片样式）
+@mixin film-border {
+  border: 3px solid $border-white;
+  box-shadow:
+    inset 0 0 0 4px rgba(0, 0, 0, 0.8),
+    0 8px 32px rgba(0, 0, 0, 0.6);
+  background: linear-gradient(145deg, rgba(30, 30, 40, 0.9), rgba(10, 10, 15, 0.95));
+}
+
+// hover 倾斜 + 霓虹
+@mixin hover-tilt-glow($color: $neon-blue) {
+  transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.35s;
+  &:hover {
+    transform: perspective(800px) rotateY(-8deg) rotateX(4deg) translateY(-6px);
+    @include neon-glow($color, 16px);
+  }
+}
+
+// 涂鸦异形按钮
+@mixin graffiti-btn($color: $neon-blue) {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  font-family: $font-display;
+  font-size: 0.9rem;
+  font-style: italic;
+  font-weight: 900;
+  color: #000;
+  background: $color;
+  border: none;
+  cursor: pointer;
+  transform: skewX(-8deg);
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  transition: all 0.3s;
+  &:hover {
+    filter: brightness(1.2);
+    box-shadow: 0 0 20px rgba($color, 0.8);
+    transform: skewX(-8deg) translateY(-2px);
+  }
+}

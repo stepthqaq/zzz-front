@@ -1,0 +1,42 @@
+@use 'variables' as *;
+
+@keyframes glitch-rgb {
+  0%, 100% { text-shadow: -2px 0 $neon-pink, 2px 0 $neon-blue; }
+  25%       { text-shadow: 2px 0 $neon-pink, -2px 0 $neon-blue; }
+  50%       { text-shadow: -1px 0 $neon-purple, 1px 0 $neon-blue; }
+}
+
+@keyframes tv-static {
+  0%   { opacity: 1; transform: scaleY(1); filter: contrast(200%) brightness(150%); }
+  30%  { opacity: 0.8; transform: scaleY(0.02); }
+  60%  { opacity: 0.5; transform: scaleY(0.02) translateX(20px); }
+  100% { opacity: 0; transform: scaleY(0); }
+}
+
+@keyframes film-scan-in {
+  0%   { clip-path: inset(0 100% 0 0); opacity: 0; filter: brightness(2); }
+  60%  { clip-path: inset(0 0 0 0); opacity: 1; filter: brightness(1.5); }
+  100% { clip-path: inset(0 0 0 0); opacity: 1; filter: brightness(1); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(40px) skewY(2deg); }
+  to   { opacity: 1; transform: translateY(0) skewY(0); }
+}
+
+@keyframes scan-move {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.glitch-text {
+  animation: glitch-rgb 3s infinite;
+}
+
+.film-enter {
+  animation: film-scan-in 0.9s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+.fade-up {
+  animation: fade-up 0.8s ease forwards;
+}
