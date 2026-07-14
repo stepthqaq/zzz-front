@@ -140,7 +140,7 @@ onMounted(async () => {
       getNewsList({ limit: 4 }),
     ]);
     featuredChars.value = charRes.data?.list || [];
-    factions.value = facRes.data || [];
+    factions.value = facRes.data?.list || [];
     const allNews = newsRes.data?.list || [];
     headline.value = allNews.find(n => n.is_headline) || allNews[0] || null;
     newsList.value = allNews.filter(n => n.id !== headline.value?.id).slice(0, 3);

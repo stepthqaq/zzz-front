@@ -84,8 +84,7 @@ const menuOpen = ref(false);
 const menuItems = [
   { label: '首页', path: '/' },
   { label: '角色', path: '/characters' },
-  { label: '阵营', path: '/characters' },
-  { label: '音擎', path: '/weapons' },
+  { label: '阵营', path: '/factions' },
   { label: '资讯', path: '/news' },
 ];
 

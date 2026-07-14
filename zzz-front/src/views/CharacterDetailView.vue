@@ -3,14 +3,15 @@
     <AppNav />
 
     <section class="character-hero">
-      <div class="character-hero__bg" :style="{ background: bgGradient }"></div>
-      <div class="character-hero__bg-overlay"></div>
-      
       <div class="character-hero__content">
         <div class="character-hero__info">
-          <div class="character-hero__faction">{{ character.faction_name }}</div>
+          <div class="character-hero__faction">
+            <span class="character-hero__faction-icon">{{ character.faction_name?.[0] }}</span>
+            <span class="character-hero__faction-name">{{ character.faction_name }}</span>
+          </div>
           <h1 class="character-hero__name">{{ character.name }}</h1>
           <div class="character-hero__name-en">{{ character.name_en || character.name.toUpperCase() }}</div>
+          <div class="character-hero__quote" v-if="character.quote">{{ character.quote }}</div>
           <div class="character-hero__tags">
             <span class="character-hero__tag character-hero__tag--attribute" :class="attrBgClass">
               {{ character.attribute }}
@@ -34,15 +35,10 @@
               <span>{{ character.name?.[0] }}</span>
             </div>
           </div>
-          <div class="character-hero__glow"></div>
         </div>
       </div>
 
-      <div class="character-hero__decoration">
-        <div class="character-hero__deco-circle"></div>
-        <div class="character-hero__deco-triangle"></div>
-        <div class="character-hero__deco-rect"></div>
-      </div>
+      <div class="character-hero__footer"></div>
     </section>
 
     <section class="character-section character-stats">
@@ -68,6 +64,14 @@
           <div class="character-stat">
             <div class="character-stat__label">推荐音擎</div>
             <div class="character-stat__value">{{ character.weapon_rec || '暂无' }}</div>
+          </div>
+          <div class="character-stat">
+            <div class="character-stat__label">出生日期</div>
+            <div class="character-stat__value">{{ character.birthday || '暂无' }}</div>
+          </div>
+          <div class="character-stat">
+            <div class="character-stat__label">身高</div>
+            <div class="character-stat__value">{{ character.height || '暂无' }}</div>
           </div>
         </div>
       </div>
@@ -95,16 +99,22 @@
         
         <div class="character-skills__list">
           <div
-            v-for="(skill, index) in skills"
+            v-for="(skill, index) in skillsList"
             :key="index"
             class="character-skill"
           >
             <div class="character-skill__icon">
-              <span>{{ index + 1 }}</span>
+              <img :src="skill.image" :alt="skill.name" />
             </div>
             <div class="character-skill__content">
-              <div class="character-skill__name">{{ skill.name }}</div>
+              <div class="character-skill__header">
+                <span class="character-skill__type">{{ skill.type }}</span>
+                <span class="character-skill__name">{{ skill.name }}</span>
+              </div>
               <div class="character-skill__desc">{{ skill.desc }}</div>
+              <div v-if="skill.key === 'ultimate' && skill.animation" class="character-skill__animation">
+                <img :src="skill.animation" :alt="skill.name + '动画'" />
+              </div>
             </div>
           </div>
         </div>
@@ -121,16 +131,16 @@
         <div class="character-weapon__card">
           <div class="character-weapon__img">
             <img
-              v-if="weapon?.image"
-              :src="weapon.image"
-              :alt="weapon.name"
+              v-if="character.weapon_image || weapon?.image"
+              :src="character.weapon_image || weapon.image"
+              :alt="weapon?.name || character.weapon_rec"
             />
             <div v-else class="character-weapon__img-placeholder">
-              <span>{{ weapon?.name?.[0] || 'W' }}</span>
+              <span>{{ weapon?.name?.[0] || character.weapon_rec?.[0] || 'W' }}</span>
             </div>
           </div>
           <div class="character-weapon__info">
-            <div class="character-weapon__name">{{ weapon?.name || '暂无推荐' }}</div>
+            <div class="character-weapon__name">{{ weapon?.name || character.weapon_rec || '暂无推荐' }}</div>
             <div class="character-weapon__rarity">
               <span v-for="i in (weapon?.rarity || 4)" :key="i" class="character-weapon__star">★</span>
             </div>
@@ -158,6 +168,7 @@
             v-for="member in factionMembers"
             :key="member.id"
             class="character-relation"
+            :class="{ 'is-active': member.slug === route.params.slug }"
             @click="goToCharacter(member.slug)"
           >
             <div class="character-relation__img">
@@ -186,6 +197,7 @@ import { useRoute, useRouter } from 'vue-router';
 import AppNav from '@/components/layout/AppNav.vue';
 import AppFooter from '@/components/layout/AppFooter.vue';
 import { getCharacter, getCharacters } from '@/api/character';
+import { getWeapons } from '@/api/weapon';
 
 const route = useRoute();
 const router = useRouter();
@@ -213,6 +225,7 @@ const attrColor = computed(() => {
     '冰': '#00d0ff',
     '电': '#b040ff',
     '以太': '#00ff88',
+    '凛刃': '#88d4ff',
   };
   return map[character.value.attribute] || '#00d0ff';
 });
@@ -224,33 +237,45 @@ const attrBgClass = computed(() => {
     '冰': 'attr-ice',
     '电': 'attr-thunder',
     '以太': 'attr-ether',
+    '凛刃': 'attr-frostblade',
   };
   return map[character.value.attribute] || 'attr-ice';
 });
 
-const bgGradient = computed(() => {
-  const colors = {
-    '物理': ['#202030', '#101020'],
-    '火': ['#301010', '#20100a'],
-    '冰': ['#102030', '#0a1a28'],
-    '电': ['#201030', '#1a0a28'],
-    '以太': ['#103020', '#0a2018'],
-  };
-  const [c1, c2] = colors[character.value.attribute] || ['#101020', '#0a0a18'];
-  return `linear-gradient(180deg, ${c1} 0%, ${c2} 100%)`;
-});
-
-const skills = computed(() => {
+const skillsList = computed(() => {
   if (!character.value.skills) {
     return [
-      { name: '普通攻击', desc: '基础攻击招式，连续攻击敌人。' },
-      { name: '特殊技能', desc: '蓄力后释放强力攻击，造成范围伤害。' },
-      { name: '终结技', desc: '消耗能量释放终极技能，造成巨额伤害。' },
+      { name: '普通攻击', desc: '基础攻击招式，连续攻击敌人。', type: '普通攻击', key: 'normal' },
+      { name: '冲刺攻击', desc: '快速的冲刺闪避；招式发动期间拥有无敌效果。', type: '冲刺攻击', key: 'dodge' },
+      { name: '快速支援', desc: '进入战场时即可恢复60闪能。', type: '快速支援', key: 'quick_assist' },
+      { name: '特殊技', desc: '消耗能量释放特殊技能。', type: '特殊技', key: 'special' },
+      { name: '终结技', desc: '消耗能量释放终极技能，造成巨额伤害。', type: '终结技', key: 'ultimate' },
     ];
   }
-  return typeof character.value.skills === 'string' 
+  const skills = typeof character.value.skills === 'string' 
     ? JSON.parse(character.value.skills) 
     : character.value.skills;
+  
+  const typeMap = {
+    normal: '普通攻击',
+    dodge: '冲刺攻击',
+    quick_assist: '快速支援',
+    special: '特殊技',
+    ultimate: '终结技',
+    heavy: '重击',
+    chain: '连携技',
+    core: '核心技'
+  };
+  
+  const skillOrder = ['normal', 'dodge', 'quick_assist', 'special', 'ultimate', 'heavy', 'chain', 'core'];
+  
+  return skillOrder
+    .filter(key => skills[key])
+    .map(key => ({
+      ...skills[key],
+      key: key,
+      type: typeMap[key] || skills[key].type || key
+    }));
 });
 
 const goToCharacter = (slug) => {
@@ -264,8 +289,13 @@ onMounted(async () => {
     character.value = res.data || character.value;
     
     if (character.value.faction_id) {
-      const membersRes = await getCharacters({ faction_id: character.value.faction_id });
+      const membersRes = await getCharacters({ faction_id: character.value.faction_id, limit: 100 });
       factionMembers.value = membersRes.data?.list || [];
+    }
+    
+    if (character.value.weapon_rec) {
+      const weaponsRes = await getWeapons();
+      weapon.value = weaponsRes.data?.list?.find(w => w.name === character.value.weapon_rec) || null;
     }
   } catch {
     character.value = {
@@ -279,9 +309,9 @@ onMounted(async () => {
       avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=anime%20girl%20with%20long%20dark%20hair%20holding%20katana%20sword%20electric%20purple%20aura%20cyberpunk%20style%20portrait&image_size=portrait_4_3',
       portrait: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=anime%20female%20swordswoman%20full%20body%20dark%20hair%20cyberpunk%20outfit%20electric%20effects%20neon%20city%20background&image_size=portrait_16_9',
       skills: JSON.stringify([
-        { name: '雷鸣斩', desc: '快速挥动长刀，释放三道雷电斩击。' },
-        { name: '闪电冲刺', desc: '化作闪电向前冲刺，对路径上的敌人造成伤害。' },
-        { name: '雷霆万钧', desc: '召唤雷电之力，对范围内敌人造成巨额电属性伤害。' },
+        { name: '雷鸣斩', desc: '快速挥动长刀，释放三道雷电斩击。', type: '普通攻击' },
+        { name: '闪电冲刺', desc: '化作闪电向前冲刺，对路径上的敌人造成伤害。', type: '重击' },
+        { name: '雷霆万钧', desc: '召唤雷电之力，对范围内敌人造成巨额电属性伤害。', type: '终结技' },
       ]),
     };
     factionMembers.value = [
@@ -310,22 +340,8 @@ $gray-light: #e8e8e8;
 .character-hero {
   position: relative;
   min-height: 100vh;
+  background: #ffffff;
   overflow: hidden;
-  padding-top: $nav-height;
-
-  &__bg {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 50%, #ffffff 100%);
-  }
-
-  &__bg-overlay {
-    position: absolute;
-    inset: 0;
-    background: 
-      linear-gradient(180deg, rgba(255,255,255, 0.9) 0%, transparent 30%),
-      linear-gradient(90deg, rgba(255,255,255, 0.95) 0%, transparent 40%);
-  }
 
   &__content {
     position: relative;
@@ -338,6 +354,7 @@ $gray-light: #e8e8e8;
     justify-content: space-between;
     gap: 2rem;
     min-height: calc(100vh - #{$nav-height});
+    padding-top: calc(#{$nav-height} + 4rem);
 
     @media (max-width: 900px) {
       flex-direction: column;
@@ -352,29 +369,64 @@ $gray-light: #e8e8e8;
   }
 
   &__faction {
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: $accent-pink;
-    letter-spacing: 0.15em;
-    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+
+    &-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid $gray-light;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: $gray-dark;
+    }
+
+    &-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: $accent-pink;
+      letter-spacing: 0.05em;
+    }
   }
 
   &__name {
     font-family: $font-display;
-    font-size: 3rem;
+    font-size: 3.5rem;
     font-weight: 900;
     color: $gray-dark;
     letter-spacing: 0.02em;
     margin-bottom: 0.25rem;
+
+    @media (max-width: 768px) {
+      font-size: 2.5rem;
+    }
   }
 
   &__name-en {
     font-family: $font-display;
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     font-weight: 700;
     color: $gray-mid;
     letter-spacing: 0.2em;
-    margin-bottom: 1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  &__quote {
+    font-size: 0.9rem;
+    color: $gray-mid;
+    font-style: italic;
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+    padding-left: 1rem;
+    border-left: 2px solid $accent-pink;
+    max-width: 400px;
   }
 
   &__tags {
@@ -402,6 +454,7 @@ $gray-light: #e8e8e8;
       &.attr-ice { background: rgba(0,150,200,0.1); color: #0088aa; border-color: rgba(0,150,200,0.3); }
       &.attr-thunder { background: rgba(150,50,200,0.1); color: #8833aa; border-color: rgba(150,50,200,0.3); }
       &.attr-ether { background: rgba(0,180,100,0.1); color: #00aa55; border-color: rgba(0,180,100,0.3); }
+      &.attr-frostblade { background: rgba(136,212,255,0.1); color: #0088cc; border-color: rgba(136,212,255,0.3); }
     }
 
     &--role {
@@ -412,7 +465,7 @@ $gray-light: #e8e8e8;
   }
 
   &__desc {
-    font-size: 0.95rem;
+    font-size: 1rem;
     color: $gray-mid;
     line-height: 1.8;
     max-width: 450px;
@@ -422,11 +475,11 @@ $gray-light: #e8e8e8;
     position: relative;
     flex: 1;
     max-width: 60%;
-    height: 80vh;
+    height: 85vh;
 
     @media (max-width: 900px) {
       max-width: 100%;
-      height: 50vh;
+      height: 55vh;
       order: -1;
     }
   }
@@ -458,48 +511,13 @@ $gray-light: #e8e8e8;
     }
   }
 
-  &__glow {
-    display: none;
-  }
-
-  &__decoration {
+  &__footer {
     position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  &__deco-circle {
-    position: absolute;
-    width: 600px;
-    height: 600px;
-    top: -200px;
-    right: -50px;
-    background: radial-gradient(circle, rgba($accent-pink, 0.05) 0%, transparent 70%);
-    border-radius: 50%;
-  }
-
-  &__deco-triangle {
-    position: absolute;
-    width: 0;
-    height: 0;
     bottom: 0;
     left: 0;
-    border-left: 200px solid $accent-pink;
-    border-bottom: 150px solid $accent-pink;
-    border-right: 200px solid transparent;
-    border-top: 150px solid transparent;
-    opacity: 0.08;
-  }
-
-  &__deco-rect {
-    position: absolute;
-    top: 20%;
-    left: 10%;
-    width: 80px;
-    height: 80px;
-    background: rgba($gray-dark, 0.03);
-    border: 1px solid rgba($gray-dark, 0.05);
-    transform: rotate(45deg);
+    right: 0;
+    height: 2px;
+    background: $accent-pink;
   }
 }
 
@@ -590,18 +608,25 @@ $gray-light: #e8e8e8;
   }
 
   &__icon {
-    width: 48px;
-    height: 48px;
+    width: 50px;
+    height: 50px;
     background: rgba($gray-dark, 0.05);
     border: 1px solid $gray-light;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    border-radius: 8px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
 
     span {
       font-family: $font-display;
-      font-size: 1.2rem;
+      font-size: 1.3rem;
       font-weight: 900;
       color: $gray-dark;
     }
@@ -611,27 +636,128 @@ $gray-light: #e8e8e8;
     flex: 1;
   }
 
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  &__type {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: $accent-pink;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    background: rgba($accent-pink, 0.08);
+    border-radius: 4px;
+  }
+
   &__name {
     font-family: $font-display;
     font-size: 1.1rem;
     font-weight: 700;
     color: $gray-dark;
-    margin-bottom: 0.25rem;
   }
 
   &__desc {
     font-size: 0.85rem;
     color: $gray-mid;
     line-height: 1.6;
+    margin-bottom: 0.75rem;
+  }
+
+  &__animation {
+    margin-top: 0.5rem;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid $gray-light;
+
+    img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: contain;
+      display: block;
+    }
+  }
+}
+
+.character-relations__list {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding: 1rem 0;
+
+  &::-webkit-scrollbar { height: 4px; }
+  &::-webkit-scrollbar-thumb { background: $accent-pink; }
+}
+
+.character-relation {
+  flex-shrink: 0;
+  width: 110px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  overflow: hidden;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba($accent-pink, 0.3);
+    box-shadow: 0 8px 24px rgba($accent-pink, 0.1);
+  }
+
+  &.is-active {
+    border-color: $accent-pink;
+    box-shadow: 0 8px 24px rgba($accent-pink, 0.15);
+  }
+
+  &__img {
+    width: 110px;
+    height: 130px;
+    background: $gray-light;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__img-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    span {
+      font-family: $font-display;
+      font-size: 2rem;
+      color: rgba($gray-dark, 0.2);
+    }
+  }
+
+  &__name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $gray-dark;
+    text-align: center;
+    padding-bottom: 0.5rem;
   }
 }
 
 .character-weapon__card {
   display: flex;
-  gap: 2rem;
+  gap: 3rem;
   padding: 2rem;
   background: rgba(255,255,255,0.8);
   border: 1px solid $gray-light;
+  border-radius: 16px;
 
   @media (max-width: 768px) {
     flex-direction: column;
@@ -640,19 +766,22 @@ $gray-light: #e8e8e8;
 }
 
 .character-weapon__img {
-  width: 150px;
-  height: 150px;
-  background: $gray-light;
+  width: 220px;
+  height: 220px;
+  background: linear-gradient(135deg, rgba($gray-light,0.5) 0%, rgba($gray-light,0.8) 100%);
   border: 1px solid rgba($gray-dark, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba($gray-dark, 0.08);
 
   img {
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
+    filter: drop-shadow(0 4px 12px rgba($gray-dark, 0.15));
   }
 }
 
@@ -722,64 +851,5 @@ $gray-light: #e8e8e8;
   font-size: 0.85rem;
   color: $gray-mid;
   line-height: 1.6;
-}
-
-.character-relations__list {
-  display: flex;
-  gap: 1.5rem;
-  overflow-x: auto;
-  padding: 1rem 0;
-
-  &::-webkit-scrollbar { height: 4px; }
-  &::-webkit-scrollbar-thumb { background: $accent-pink; }
-}
-
-.character-relation {
-  flex-shrink: 0;
-  width: 100px;
-  cursor: pointer;
-  transition: transform 0.3s;
-
-  &:hover {
-    transform: translateY(-4px);
-  }
-
-  &__img {
-    width: 100px;
-    height: 120px;
-    background: $gray-light;
-    border: 1px solid rgba($gray-dark, 0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 0.5rem;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-  }
-
-  &__img-placeholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    span {
-      font-family: $font-display;
-      font-size: 2rem;
-      color: rgba($gray-dark, 0.2);
-    }
-  }
-
-  &__name {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: $gray-dark;
-    text-align: center;
-  }
 }
 </style>

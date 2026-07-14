@@ -6,7 +6,12 @@
       class="hero-carousel__slide"
       :class="{ active: current === i }"
     >
-      <div class="hero-carousel__bg" :style="{ background: slide.bgGradient }"></div>
+      <div class="hero-carousel__bg" :style="{ 
+        background: slide.bgGradient,
+        backgroundImage: slide.bgImage ? `url(${slide.bgImage}), ${slide.bgGradient}` : slide.bgGradient,
+        backgroundSize: slide.bgImage ? 'cover' : 'auto',
+        backgroundPosition: slide.bgImage ? 'center' : 'auto'
+      }"></div>
       <div class="hero-carousel__bg-overlay"></div>
       
       <div class="hero-carousel__content">
@@ -92,7 +97,8 @@ import { ref, onMounted, onUnmounted } from 'vue';
 
 const slides = [
   {
-    bgGradient: 'linear-gradient(180deg, rgba(10, 10, 30, 0.9) 0%, rgba(20, 10, 40, 0.95) 50%, rgba(10, 20, 40, 0.9) 100%)',
+    bgGradient: 'linear-gradient(180deg, rgba(10, 10, 30, 0.85) 0%, rgba(20, 10, 40, 0.9) 50%, rgba(10, 20, 40, 0.85) 100%)',
+    bgImage: 'https://fastcdn.mihoyo.com/content-v2/nap/165199/9f736f603f12fd5b51950ea508cb0ad7_8278604586890872762.png',
     character: {
       family: '罗斯凯莉法·外务省重局',
       name: '维琳娜',
@@ -109,7 +115,26 @@ const slides = [
     downloadCount: '200万+'
   },
   {
-    bgGradient: 'linear-gradient(180deg, rgba(10, 20, 30, 0.9) 0%, rgba(10, 30, 50, 0.95) 50%, rgba(20, 10, 30, 0.9) 100%)',
+    bgGradient: 'linear-gradient(180deg, rgba(10, 20, 30, 0.85) 0%, rgba(10, 30, 50, 0.9) 50%, rgba(20, 10, 30, 0.85) 100%)',
+    bgImage: 'https://fastcdn.mihoyo.com/content-v2/nap/165191/432169007ba36eb3c61eb106df01e07b_4486164732808180643.png',
+    character: {
+      family: '维多利亚家政',
+      name: '维奥拉',
+      nameEn: 'VIOLA',
+      type: '强攻 / 火',
+      desc: '维多利亚家政的首席执事，以华丽的战斗风格著称。'
+    },
+    version: {
+      num: '3.1',
+      label: '前瞻预告',
+      title: '漫长的告别',
+      subtitle: '前瞻特别节目即将开启'
+    },
+    downloadCount: '200万+'
+  },
+  {
+    bgGradient: 'linear-gradient(180deg, rgba(30, 10, 20, 0.85) 0%, rgba(40, 10, 30, 0.9) 50%, rgba(30, 20, 10, 0.85) 100%)',
+    bgImage: 'https://fastcdn.mihoyo.com/content-v2/nap/165174/f597e97041402ce90be830a08de927d4_6370811728131673146.png',
     character: {
       family: '狡兔屋',
       name: '安比',
@@ -118,27 +143,10 @@ const slides = [
       desc: '狡兔屋的沉默剑士，以闪电般的速度斩碎敌人的防线。'
     },
     version: {
-      num: '2.5',
-      label: '限时活动',
-      title: '霓虹夜曲',
-      subtitle: '火热进行中'
-    },
-    downloadCount: '200万+'
-  },
-  {
-    bgGradient: 'linear-gradient(180deg, rgba(30, 10, 20, 0.9) 0%, rgba(40, 10, 30, 0.95) 50%, rgba(30, 20, 10, 0.9) 100%)',
-    character: {
-      family: '维多利亚家政',
-      name: '艾莲',
-      nameEn: 'ELLEN',
-      type: '强攻 / 冰',
-      desc: '维多利亚家政的王牌女仆，以优雅而致命的舞姿冻结一切。'
-    },
-    version: {
-      num: '2.0',
-      label: '版本回顾',
-      title: '冰原回响',
-      subtitle: '精彩继续'
+      num: '联动活动',
+      label: '雅迪联名',
+      title: '高能进击',
+      subtitle: '联名活动正式开启'
     },
     downloadCount: '200万+'
   }

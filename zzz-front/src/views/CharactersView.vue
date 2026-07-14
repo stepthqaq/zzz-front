@@ -50,12 +50,12 @@ import { getFactions } from '@/api/faction';
 const list = ref([]);
 const factionList = ref([]);
 const page = ref(1);
-const limit = 12;
+const limit = 20;
 const total = ref(0);
 
 const filters = ref({ faction_id: '', attribute: '', role_type: '' });
-const attributes = ['物理', '火', '冰', '电', '以太'];
-const roles = ['强攻', '击破', '异常', '支援', '防护'];
+const attributes = ['物理', '火', '冰', '电', '以太', '凛刃'];
+const roles = ['强攻', '击破', '异常', '支援', '防护', '命破'];
 
 const loadData = async () => {
   try {
@@ -96,7 +96,7 @@ onMounted(async () => {
 
   &__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-template-columns: repeat(5, 1fr);
     gap: 1.5rem;
   }
 }
