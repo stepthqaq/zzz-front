@@ -226,6 +226,8 @@ const attrColor = computed(() => {
     '电': '#b040ff',
     '以太': '#00ff88',
     '凛刃': '#88d4ff',
+    '风': '#88d4ff',
+    '烈霜': '#4dd0e1',
   };
   return map[character.value.attribute] || '#00d0ff';
 });
@@ -238,6 +240,8 @@ const attrBgClass = computed(() => {
     '电': 'attr-thunder',
     '以太': 'attr-ether',
     '凛刃': 'attr-frostblade',
+    '风': 'attr-wind',
+    '烈霜': 'attr-frost',
   };
   return map[character.value.attribute] || 'attr-ice';
 });

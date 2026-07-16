@@ -54,7 +54,7 @@ const limit = 20;
 const total = ref(0);
 
 const filters = ref({ faction_id: '', attribute: '', role_type: '' });
-const attributes = ['物理', '火', '冰', '电', '以太', '凛刃'];
+const attributes = ['物理', '火', '冰', '电', '风', '以太', '凛刃', '烈霜'];
 const roles = ['强攻', '击破', '异常', '支援', '防护', '命破'];
 
 const loadData = async () => {
@@ -64,15 +64,9 @@ const loadData = async () => {
     const res = await getCharacters(params);
     list.value = res.data?.list || [];
     total.value = res.data?.total || 0;
-  } catch {
-    list.value = [
-      { id: 1, name: '安比', slug: 'anby', name_en: 'ANBY', faction_name: '狡兔屋', attribute: '电', role_type: '强攻', story: '狡兔屋成员，沉默寡言的剑士。', avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=anime%20girl%20with%20long%20dark%20hair%20holding%20katana%20sword%20electric%20purple%20aura%20cyberpunk%20style%20portrait&image_size=portrait_4_3' },
-      { id: 2, name: '妮可', slug: 'nicole', name_en: 'NICOLE', faction_name: '狡兔屋', attribute: '以太', role_type: '支援', story: '狡兔屋老大，精明能干的商人。', avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=anime%20girl%20with%20colorful%20dyed%20hair%20playful%20expression%20business%20suit%20purple%20aura%20cyberpunk%20portrait&image_size=portrait_4_3' },
-      { id: 3, name: '艾莲', slug: 'ellen', name_en: 'ELLEN', faction_name: '维多利亚家政', attribute: '冰', role_type: '强攻', story: '维多利亚家政的王牌女仆。', avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=anime%20maid%20girl%20with%20white%20hair%20shark%20teeth%20smile%20ice%20blue%20aura%20elegant%20portrait&image_size=portrait_4_3' },
-      { id: 4, name: '本', slug: 'ben', name_en: 'BEN', faction_name: '白祇重工', attribute: '火', role_type: '防护', story: '白祇重工的防护型代理人。', avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=anime%20male%20mechanical%20engineer%20strong%20build%20fire%20orange%20aura%20industrial%20style%20portrait&image_size=portrait_4_3' },
-      { id: 5, name: '格莉丝', slug: 'grace', name_en: 'GRACE', faction_name: '白祇重工', attribute: '电', role_type: '异常', story: '白祇重工工程师，机械改造专家。', avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=anime%20girl%20engineer%20goggles%20mechanical%20parts%20electric%20yellow%20aura%20industrial%20portrait&image_size=portrait_4_3' },
-      { id: 6, name: '比利', slug: 'billy', name_en: 'BILLY', faction_name: '狡兔屋', attribute: '物理', role_type: '强攻', story: '狡兔屋的机器人成员，双枪射击手。', avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=anime%20robot%20boy%20twin%20guns%20silver%20metallic%20body%20blue%20lights%20cyberpunk%20portrait&image_size=portrait_4_3' },
-    ];
+  } catch (error) {
+    console.error('Failed to load characters:', error);
+    list.value = [];
   }
 };
 
