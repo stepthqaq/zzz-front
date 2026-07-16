@@ -9,3 +9,5 @@
 <script setup>
 import PageTransition from '@/components/layout/PageTransition.vue';
 </script>
+
+<style></style>

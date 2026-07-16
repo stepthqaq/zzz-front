@@ -15,50 +15,31 @@
       <div class="hero-carousel__bg-overlay"></div>
       
       <div class="hero-carousel__content">
-        <div class="hero-carousel__character-info">
-          <div class="hero-carousel__character-title">
-            <span class="hero-carousel__character-family">{{ slide.character.family }}</span>
-            <span class="hero-carousel__character-name">{{ slide.character.name }}</span>
+        <div class="hero-carousel__news-info">
+          <div class="hero-carousel__news-badge">
+            <span class="hero-carousel__news-label">{{ slide.label }}</span>
           </div>
-          <div class="hero-carousel__character-tag">
-            <span class="hero-carousel__tag-new">NEW</span>
-            <span class="hero-carousel__tag-type">{{ slide.character.type }}</span>
+          <h2 class="hero-carousel__news-title">{{ slide.title }}</h2>
+          <div class="hero-carousel__news-content">
+            <p v-for="(para, j) in slide.content" :key="j" class="hero-carousel__news-p">{{ para }}</p>
           </div>
-          <p class="hero-carousel__character-desc">{{ slide.character.desc }}</p>
-        </div>
-
-        <div class="hero-carousel__version-info">
-          <div class="hero-carousel__version-badge">
-            <span class="hero-carousel__version-num">{{ slide.version.num }}</span>
-            <span class="hero-carousel__version-label">{{ slide.version.label }}</span>
+          <div class="hero-carousel__news-footer">
+            <span class="hero-carousel__news-hashtag">#{{ slide.hashtag }}</span>
+            <span class="hero-carousel__news-source">绝区零官方</span>
           </div>
-          <h2 class="hero-carousel__version-title">{{ slide.version.title }}</h2>
-          <p class="hero-carousel__version-subtitle">{{ slide.version.subtitle }}</p>
         </div>
 
         <div class="hero-carousel__actions">
-          <a href="https://download.mihoyo.com/zzz/pc/latest" target="_blank" class="hero-carousel__btn hero-carousel__btn--primary">
+          <button class="hero-carousel__btn hero-carousel__btn--primary">
             <svg viewBox="0 0 20 20" class="hero-carousel__btn-icon">
-              <path d="M10 12a2 2 0 100-4 2 2 0 000 4zm-6 6a6 6 0 0112 0H4zM14 6a4 4 0 11-8 0 4 4 0 018 0z" fill="currentColor"/>
+              <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
             </svg>
-            立即下载
-            <span class="hero-carousel__btn-count">{{ slide.downloadCount }}</span>
-          </a>
-          <button class="hero-carousel__btn hero-carousel__btn--secondary">
-            <svg viewBox="0 0 20 20" class="hero-carousel__btn-icon">
-              <path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" fill="currentColor"/>
-            </svg>
-            查看 PV
+            了解更多
           </button>
         </div>
       </div>
 
-      <div class="hero-carousel__character-visual">
-        <div class="hero-carousel__character-img">
-          <div class="hero-carousel__character-glow"></div>
-        </div>
-        <div class="hero-carousel__character-name-display">{{ slide.character.nameEn }}</div>
-      </div>
+      
 
       <div class="hero-carousel__decoration">
         <div class="hero-carousel__deco-circle hero-carousel__deco-circle--1"></div>
@@ -97,58 +78,42 @@ import { ref, onMounted, onUnmounted } from 'vue';
 
 const slides = [
   {
-    bgGradient: 'linear-gradient(180deg, rgba(10, 10, 30, 0.85) 0%, rgba(20, 10, 40, 0.9) 50%, rgba(10, 20, 40, 0.85) 100%)',
+    bgGradient: 'linear-gradient(180deg, rgba(10, 10, 30, 0.9) 0%, rgba(20, 10, 40, 0.95) 50%, rgba(10, 20, 40, 0.9) 100%)',
+    bgImage: 'https://fastcdn.mihoyo.com/content-v2/nap/165191/ba077dc576b7a7780a8ef4f820388c1f_977848079253024886.png',
+    label: '版本前瞻',
+    title: '《绝区零》3.1版本「漫长的告别」前瞻特别节目预告',
+    content: [
+      '亲爱的绳匠，《绝区零》3.1版本「漫长的告别」前瞻特别节目，将于7月17日19:30正式播出!',
+      '「天之算枢」的风暴远未平息，故事即将揭开新的一页:「结使」的真相、初代虚狩蕾米埃尔的过去、与最熟悉的陌生人重逢……',
+      '本次节目还有神秘嘉宾到场，将带来意想不到的惊喜内容--敬请期待!',
+      '节目直播期间不仅会掉落兑换码福利，还将抽取数位幸运绳匠送出神秘礼品，欢迎届时锁定直播，千万别错过!'
+    ],
+    hashtag: '绝区零3.1版本'
+  },
+  {
+    bgGradient: 'linear-gradient(180deg, rgba(10, 20, 30, 0.9) 0%, rgba(10, 30, 50, 0.95) 50%, rgba(20, 10, 30, 0.9) 100%)',
     bgImage: 'https://fastcdn.mihoyo.com/content-v2/nap/165199/9f736f603f12fd5b51950ea508cb0ad7_8278604586890872762.png',
-    character: {
-      family: '罗斯凯莉法·外务省重局',
-      name: '维琳娜',
-      nameEn: 'VELIN',
-      type: '支援 / 以太',
-      desc: '新艾利都外务省重局的首席联络员，以优雅的姿态穿梭于各方势力之间。'
-    },
-    version: {
-      num: '3.0',
-      label: '全新版本',
-      title: '某个梦游者的自白',
-      subtitle: '现已上线'
-    },
-    downloadCount: '200万+'
+    label: '联动活动',
+    title: 'KFCI绝区零联动:「天使」降临美味OnAir!',
+    content: [
+      '妄想天使美味舞台首演，一起围观小天使闪闪发光的瞬间吧~',
+      '「『羽』你幻想，万『千』可『爱』!请支持妄想天使喵!」',
+      '-欢迎来到新艾利都!'
+    ],
+    hashtag: 'KFCI联动'
   },
   {
-    bgGradient: 'linear-gradient(180deg, rgba(10, 20, 30, 0.85) 0%, rgba(10, 30, 50, 0.9) 50%, rgba(20, 10, 30, 0.85) 100%)',
-    bgImage: 'https://fastcdn.mihoyo.com/content-v2/nap/165191/432169007ba36eb3c61eb106df01e07b_4486164732808180643.png',
-    character: {
-      family: '维多利亚家政',
-      name: '维奥拉',
-      nameEn: 'VIOLA',
-      type: '强攻 / 火',
-      desc: '维多利亚家政的首席执事，以华丽的战斗风格著称。'
-    },
-    version: {
-      num: '3.1',
-      label: '前瞻预告',
-      title: '漫长的告别',
-      subtitle: '前瞻特别节目即将开启'
-    },
-    downloadCount: '200万+'
-  },
-  {
-    bgGradient: 'linear-gradient(180deg, rgba(30, 10, 20, 0.85) 0%, rgba(40, 10, 30, 0.9) 50%, rgba(30, 20, 10, 0.85) 100%)',
+    bgGradient: 'linear-gradient(180deg, rgba(30, 10, 20, 0.9) 0%, rgba(40, 10, 30, 0.95) 50%, rgba(30, 20, 10, 0.9) 100%)',
     bgImage: 'https://fastcdn.mihoyo.com/content-v2/nap/165174/f597e97041402ce90be830a08de927d4_6370811728131673146.png',
-    character: {
-      family: '狡兔屋',
-      name: '安比',
-      nameEn: 'ANBY',
-      type: '强攻 / 电',
-      desc: '狡兔屋的沉默剑士，以闪电般的速度斩碎敌人的防线。'
-    },
-    version: {
-      num: '联动活动',
-      label: '雅迪联名',
-      title: '高能进击',
-      subtitle: '联名活动正式开启'
-    },
-    downloadCount: '200万+'
+    label: '联名活动',
+    title: '雅迪x绝区零联名正式开启!高能进击，骑遇新艾利都!',
+    content: [
+      '雅迪x绝区零「骑行委托计划」正式上线。',
+      '感谢您的指名--',
+      '维多利亚家政已为您规划好出行路线，愿您一路顺利。',
+      '-欢迎来到新艾利都!'
+    ],
+    hashtag: '雅迪联名'
   }
 ];
 
@@ -219,103 +184,71 @@ onUnmounted(() => {
     max-width: 600px;
   }
 
-  &__character-info {
+  &__news-info {
     margin-bottom: 2rem;
   }
 
-  &__character-title {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
+  &__news-badge {
     margin-bottom: 0.75rem;
   }
 
-  &__character-family {
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: $neon-blue;
-    letter-spacing: 0.1em;
-  }
-
-  &__character-name {
-    font-family: $font-display;
-    font-size: 2.5rem;
-    font-weight: 900;
-    color: $text-primary;
-    letter-spacing: 0.05em;
-    text-shadow: 0 0 30px rgba($neon-blue, 0.5);
-  }
-
-  &__character-tag {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-  }
-
-  &__tag-new {
-    padding: 0.25rem 0.75rem;
-    background: $neon-pink;
+  &__news-label {
+    padding: 0.25rem 0.85rem;
+    background: linear-gradient(135deg, $neon-blue 0%, $neon-purple 100%);
     color: #000;
-    font-size: 0.7rem;
+    font-size: 0.65rem;
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    box-shadow: 0 0 15px rgba($neon-blue, 0.4);
   }
 
-  &__tag-type {
-    padding: 0.25rem 0.75rem;
-    background: rgba($neon-blue, 0.2);
-    color: $neon-blue;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    border: 1px solid rgba($neon-blue, 0.3);
-  }
-
-  &__character-desc {
-    font-size: 0.9rem;
-    color: $text-muted;
-    line-height: 1.6;
-    max-width: 400px;
-  }
-
-  &__version-info {
-    margin-bottom: 2.5rem;
-  }
-
-  &__version-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.5rem;
-  }
-
-  &__version-num {
+  &__news-title {
     font-family: $font-display;
-    font-size: 1.2rem;
-    font-weight: 900;
-    color: $neon-purple;
-    text-shadow: 0 0 15px rgba($neon-purple, 0.8);
-  }
-
-  &__version-label {
-    font-size: 0.7rem;
-    color: $neon-purple;
-    letter-spacing: 0.1em;
-  }
-
-  &__version-title {
-    font-family: $font-display;
-    font-size: 2.2rem;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
     font-weight: 900;
     color: $text-primary;
     letter-spacing: 0.02em;
-    margin-bottom: 0.25rem;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+    text-shadow: 
+      0 0 20px rgba($neon-blue, 0.3),
+      0 0 40px rgba($neon-purple, 0.2);
   }
 
-  &__version-subtitle {
+  &__news-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  &__news-p {
     font-size: 0.9rem;
-    color: $neon-blue;
-    letter-spacing: 0.1em;
+    color: $text-muted;
+    line-height: 1.7;
+    max-width: 500px;
+    font-weight: 400;
+  }
+
+  &__news-footer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  &__news-hashtag {
+    font-size: 0.75rem;
+    color: $neon-pink;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  &__news-source {
+    font-size: 0.7rem;
+    color: rgba($text-muted, 0.6);
+    font-style: italic;
   }
 
   &__actions {

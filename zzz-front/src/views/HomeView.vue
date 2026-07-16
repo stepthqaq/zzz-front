@@ -3,25 +3,34 @@
     <AppNav />
 
     <section class="hero">
+      <div class="hero__glitch-overlay"></div>
+      <div class="hero__scanlines"></div>
+      <div class="hero__vignette"></div>
       <HeroCarousel />
     </section>
-
-    <VersionBanner />
 
     <section class="world section">
       <div class="world__grid">
         <div class="world__img-col">
-          <div class="world__img">
-            <div class="world__img-glow"></div>
+          <div class="world__img-container">
+            <div class="world__img-glitch">
+              <div class="world__img" style="background-image: url('https://fastcdn.mihoyo.com/content-v2/nap/102198/5b9694391a83cba8a7bcbb8632c80dda_3178615340270331633.png'); background-size: cover; background-position: center;">
+                <div class="world__img-glow"></div>
+              </div>
+            </div>
+            <div class="world__img-border"></div>
+            <div class="world__img-scanlines"></div>
           </div>
           <div class="world__img-label">NEW ELYSIUM</div>
         </div>
         <div class="world__text-col">
-          <div class="world__badge">WORLD VIEW</div>
+          <div class="world__badge glitch-text">WORLD VIEW</div>
           <h2 class="world__title">新艾利都</h2>
-          <p v-for="(p, i) in worldTexts" :key="i" class="world__p">
-            {{ p }}
-          </p>
+          <div class="world__text-glitch">
+            <p v-for="(p, i) in worldTexts" :key="i" class="world__p">
+              {{ p }}
+            </p>
+          </div>
           <button class="world__btn">
             <span>探索世界</span>
             <svg viewBox="0 0 24 24" class="world__btn-icon">
@@ -34,7 +43,7 @@
 
     <section class="characters-section section">
       <div class="characters-section__header">
-        <div class="characters-section__badge">AGENTS</div>
+        <div class="characters-section__badge glitch-text">AGENTS</div>
         <h2 class="characters-section__title">代理人</h2>
         <router-link to="/characters" class="characters-section__more">
           查看全部
@@ -57,7 +66,7 @@
 
     <section class="news-section section">
       <div class="news-section__header">
-        <div class="news-section__badge">NEWS</div>
+        <div class="news-section__badge glitch-text">NEWS</div>
         <h2 class="news-section__title">最新资讯</h2>
         <router-link to="/news" class="news-section__more">
           更多资讯
@@ -71,9 +80,10 @@
 
     <section class="download-section">
       <div class="download-section__bg"></div>
-      <div class="download-section__bg-overlay"></div>
+      <div class="download-section__scanlines"></div>
       <div class="download-section__inner">
         <div class="download-section__content">
+          <div class="download-section__badge glitch-text">NOW PLAYING</div>
           <h2 class="download-section__title">立即下载</h2>
           <p class="download-section__desc">加入新艾利都，开启你的冒险之旅</p>
           <div class="download-section__count">
@@ -113,7 +123,6 @@ import { ref, onMounted } from 'vue';
 import AppNav from '@/components/layout/AppNav.vue';
 import AppFooter from '@/components/layout/AppFooter.vue';
 import HeroCarousel from '@/components/home/HeroCarousel.vue';
-import VersionBanner from '@/components/home/VersionBanner.vue';
 import CharacterCard from '@/components/character/CharacterCard.vue';
 import FactionCollage from '@/components/home/FactionCollage.vue';
 import NewsSection from '@/components/home/NewsSection.vue';
@@ -163,11 +172,113 @@ onMounted(async () => {
 <style lang="scss" scoped>
 @use '@/assets/styles/variables' as *;
 
-.home { background: $bg-primary; }
+.home { 
+  background: $bg-primary; 
+  min-height: 100vh;
+}
+
+@keyframes glitch {
+  0%, 90%, 100% { transform: translate(0); }
+  92% { transform: translate(-2px, 1px); }
+  94% { transform: translate(2px, -1px); }
+  96% { transform: translate(-1px, -1px); }
+  98% { transform: translate(1px, 1px); }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+  52% { opacity: 1; }
+  54% { opacity: 0.6; }
+  56% { opacity: 1; }
+}
+
+@keyframes rgb-split {
+  0%, 100% { 
+    text-shadow: -1px 0 $neon-pink, 1px 0 $neon-blue;
+  }
+  50% { 
+    text-shadow: 1px 0 $neon-pink, -1px 0 $neon-blue;
+  }
+}
 
 .hero {
   position: relative;
   width: 100%;
+  overflow: hidden;
+
+  &__glitch-overlay {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 255, 255, 0.03) 2px,
+      rgba(0, 255, 255, 0.03) 4px
+    );
+    z-index: 10;
+    pointer-events: none;
+    animation: flicker 4s infinite;
+  }
+
+  &__scanlines {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 50%,
+      rgba(0, 0, 0, 0.1) 50%
+    );
+    background-size: 100% 4px;
+    z-index: 11;
+    pointer-events: none;
+  }
+
+  &__vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.6) 100%);
+    z-index: 12;
+    pointer-events: none;
+  }
+
+  &__tape-label {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    z-index: 13;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(0, 255, 0, 0.5);
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+
+    &-text {
+      color: #0f0;
+    }
+
+    &-status {
+      padding: 0.2rem 0.4rem;
+      background: #f00;
+      color: #fff;
+      font-weight: bold;
+      animation: flicker 1s infinite;
+    }
+  }
+}
+
+.glitch-text {
+  animation: rgb-split 3s infinite;
 }
 
 .world__grid {
@@ -186,10 +297,24 @@ onMounted(async () => {
   position: relative;
 }
 
+.world__img-container {
+  position: relative;
+  border: 4px solid $neon-blue;
+  box-shadow: 
+    0 0 20px rgba($neon-blue, 0.3),
+    inset 0 0 20px rgba($neon-blue, 0.1);
+  overflow: hidden;
+}
+
+.world__img-glitch {
+  position: relative;
+  animation: glitch 8s infinite;
+}
+
 .world__img {
   position: relative;
   aspect-ratio: 4/3;
-  background: linear-gradient(135deg, rgba($neon-blue, 0.2), rgba($neon-purple, 0.2));
+  background: linear-gradient(135deg, rgba($neon-blue, 0.3), rgba($neon-pink, 0.3), rgba($neon-purple, 0.2));
   overflow: hidden;
 
   &::before {
@@ -208,25 +333,47 @@ onMounted(async () => {
   }
 }
 
+.world__img-border {
+  position: absolute;
+  inset: -8px;
+  border: 2px solid rgba($neon-pink, 0.5);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.world__img-scanlines {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(0, 0, 0, 0.05) 50%
+  );
+  background-size: 100% 4px;
+  z-index: 6;
+  pointer-events: none;
+}
+
 .world__img-glow {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
-  height: 50%;
-  background: radial-gradient(ellipse at center bottom, rgba($neon-blue, 0.4) 0%, rgba($neon-purple, 0.2) 50%, transparent 80%);
-  filter: blur(30px);
+  height: 60%;
+  background: radial-gradient(ellipse at center bottom, rgba($neon-blue, 0.5) 0%, rgba($neon-pink, 0.3) 40%, rgba($neon-purple, 0.2) 70%, transparent 100%);
+  filter: blur(40px);
 }
 
 .world__img-label {
   position: absolute;
-  bottom: -2rem;
+  bottom: -3rem;
   right: 0;
   font-family: $font-display;
-  font-size: 2rem;
+  font-size: 2.5rem;
   font-weight: 900;
   color: rgba($text-primary, 0.05);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
 }
 
 .world__text-col {
@@ -239,20 +386,29 @@ onMounted(async () => {
   font-size: 0.7rem;
   font-weight: 600;
   color: $neon-blue;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 .world__title {
   font-family: $font-display;
-  font-size: 2.5rem;
+  font-size: 3rem;
   font-weight: 900;
   color: $text-primary;
   letter-spacing: 0.02em;
+  text-shadow: 
+    0 0 10px rgba($neon-blue, 0.5),
+    0 0 30px rgba($neon-blue, 0.3);
+}
+
+.world__text-glitch {
+  animation: glitch 10s infinite;
 }
 
 .world__p {
   color: $text-muted;
   line-height: 1.8;
+  font-size: 1.05rem;
 }
 
 .world__btn {
@@ -260,26 +416,45 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
+  padding: 0.85rem 1.75rem;
   background: transparent;
-  border: 1px solid rgba($text-primary, 0.3);
-  color: $text-primary;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  border: 2px solid $neon-blue;
+  color: $neon-blue;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   cursor: pointer;
   transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba($neon-blue, 0.2), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.5s;
+  }
 
   &:hover {
-    border-color: $neon-blue;
-    color: $neon-blue;
-    box-shadow: 0 0 20px rgba($neon-blue, 0.3);
+    border-color: $neon-pink;
+    color: $neon-pink;
+    box-shadow: 
+      0 0 20px rgba($neon-pink, 0.4),
+      0 0 40px rgba($neon-pink, 0.2);
+    transform: translateY(-2px);
+
+    &::before {
+      transform: translateX(100%);
+    }
   }
 }
 
 .world__btn-icon {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
 }
 
 .characters-section__header {
@@ -293,14 +468,16 @@ onMounted(async () => {
   font-size: 0.7rem;
   font-weight: 600;
   color: $neon-pink;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 .characters-section__title {
   font-family: $font-display;
-  font-size: 2rem;
+  font-size: 2.2rem;
   font-weight: 900;
   color: $text-primary;
+  text-shadow: 0 0 20px rgba($neon-pink, 0.3);
 }
 
 .characters-section__more {
@@ -309,10 +486,26 @@ onMounted(async () => {
   gap: 0.3rem;
   font-size: 0.85rem;
   color: $text-muted;
-  transition: color 0.3s;
+  transition: all 0.3s;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: $neon-blue;
+    transition: width 0.3s;
+  }
 
   &:hover {
     color: $neon-blue;
+
+    &::after {
+      width: 100%;
+    }
   }
 }
 
@@ -328,8 +521,17 @@ onMounted(async () => {
   padding: 2rem 0;
   scroll-snap-type: x mandatory;
 
-  &::-webkit-scrollbar { height: 4px; }
-  &::-webkit-scrollbar-thumb { background: $neon-blue; }
+  &::-webkit-scrollbar { 
+    height: 6px; 
+  }
+  &::-webkit-scrollbar-track {
+    background: rgba($text-primary, 0.1);
+    border-radius: 3px;
+  }
+  &::-webkit-scrollbar-thumb { 
+    background: linear-gradient(90deg, $neon-blue, $neon-pink); 
+    border-radius: 3px;
+  }
 }
 
 .news-section__header {
@@ -343,14 +545,16 @@ onMounted(async () => {
   font-size: 0.7rem;
   font-weight: 600;
   color: $neon-purple;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 .news-section__title {
   font-family: $font-display;
-  font-size: 2rem;
+  font-size: 2.2rem;
   font-weight: 900;
   color: $text-primary;
+  text-shadow: 0 0 20px rgba($neon-purple, 0.3);
 }
 
 .news-section__more {
@@ -359,10 +563,26 @@ onMounted(async () => {
   gap: 0.3rem;
   font-size: 0.85rem;
   color: $text-muted;
-  transition: color 0.3s;
+  transition: all 0.3s;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: $neon-purple;
+    transition: width 0.3s;
+  }
 
   &:hover {
-    color: $neon-blue;
+    color: $neon-purple;
+
+    &::after {
+      width: 100%;
+    }
   }
 }
 
@@ -373,24 +593,36 @@ onMounted(async () => {
 
 .download-section {
   position: relative;
-  padding: 4rem 2rem;
+  padding: 5rem 2rem;
   overflow: hidden;
+  background: linear-gradient(135deg, rgba($neon-blue, 0.15) 0%, rgba($neon-purple, 0.1) 50%, rgba($neon-pink, 0.15) 100%);
 
   &__bg {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba($neon-blue, 0.1) 0%, rgba($neon-purple, 0.1) 100%);
+    background: 
+      radial-gradient(circle at 20% 50%, rgba($neon-blue, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba($neon-pink, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 50% 80%, rgba($neon-purple, 0.3) 0%, transparent 50%);
+    animation: rgb-split 5s infinite;
   }
 
-  &__bg-overlay {
+  &__scanlines {
     position: absolute;
     inset: 0;
-    background: rgba($bg-primary, 0.95);
+    background: linear-gradient(
+      to bottom,
+      transparent 50%,
+      rgba(0, 0, 0, 0.05) 50%
+    );
+    background-size: 100% 4px;
+    z-index: 2;
+    pointer-events: none;
   }
 
   &__inner {
     position: relative;
-    z-index: 1;
+    z-index: 3;
     max-width: 1200px;
     margin: 0 auto;
     display: flex;
@@ -407,20 +639,40 @@ onMounted(async () => {
   &__content {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.75rem;
+  }
+
+  &__badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: $neon-green;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    background: rgba($neon-green, 0.1);
+    border: 1px solid rgba($neon-green, 0.3);
+    align-self: flex-start;
+
+    @media (max-width: 900px) {
+      align-self: center;
+    }
   }
 
   &__title {
     font-family: $font-display;
-    font-size: 2.5rem;
+    font-size: 2.8rem;
     font-weight: 900;
     color: $text-primary;
     letter-spacing: 0.02em;
+    text-shadow: 
+      0 0 20px rgba($neon-blue, 0.4),
+      0 0 40px rgba($neon-purple, 0.2);
   }
 
   &__desc {
-    font-size: 0.95rem;
+    font-size: 1rem;
     color: $text-muted;
+    font-weight: 500;
   }
 
   &__count {
@@ -432,13 +684,14 @@ onMounted(async () => {
 
   &__count-num {
     font-family: $font-display;
-    font-size: 1.5rem;
+    font-size: 1.8rem;
     font-weight: 900;
-    color: $neon-blue;
+    color: $neon-pink;
+    text-shadow: 0 0 20px rgba($neon-pink, 0.5);
   }
 
   &__count-label {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     color: $text-muted;
   }
 
@@ -456,52 +709,76 @@ onMounted(async () => {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.85rem 1.5rem;
-    font-size: 0.85rem;
+    padding: 1rem 1.75rem;
+    font-size: 0.9rem;
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     cursor: pointer;
     transition: all 0.3s;
     border: none;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.5s;
+    }
+
+    &:hover {
+      transform: translateY(-3px);
+
+      &::before {
+        transform: translateX(100%);
+      }
+    }
 
     &--primary {
-      background: linear-gradient(135deg, $neon-blue 0%, $neon-purple 100%);
-      color: #000;
-      box-shadow: $shadow-neon-blue;
+      background: linear-gradient(135deg, $neon-blue 0%, $neon-purple 50%, $neon-pink 100%);
+      color: #fff;
+      box-shadow: 
+        0 10px 30px rgba($neon-blue, 0.4),
+        0 0 60px rgba($neon-purple, 0.2);
 
       &:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 0 30px rgba($neon-blue, 0.6);
+        box-shadow: 
+          0 15px 40px rgba($neon-blue, 0.5),
+          0 0 80px rgba($neon-purple, 0.3);
       }
     }
 
     &--secondary {
-      background: rgba($text-primary, 0.1);
+      background: rgba($text-primary, 0.15);
       color: $text-primary;
-      border: 1px solid rgba($text-primary, 0.3);
+      border: 2px solid rgba($text-primary, 0.4);
 
       &:hover {
-        border-color: $neon-blue;
-        color: $neon-blue;
-        box-shadow: 0 0 20px rgba($neon-blue, 0.3);
+        border-color: $neon-pink;
+        color: $neon-pink;
+        box-shadow: 0 0 30px rgba($neon-pink, 0.3);
       }
     }
 
     &--ghost {
       background: transparent;
       color: $text-muted;
-      border: 1px solid rgba($text-primary, 0.2);
+      border: 2px solid rgba($text-primary, 0.2);
 
       &:hover {
         border-color: $text-primary;
         color: $text-primary;
+        box-shadow: 0 0 20px rgba($text-primary, 0.1);
       }
     }
   }
 
   &__btn-icon {
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
   }
 }
 </style>

@@ -8,10 +8,13 @@
         :to="`/news/${headline.slug}`"
         class="news-section__headline"
       >
-        <div class="news-section__headline-bg">
-          <span class="news-section__headline-tag">头条</span>
-          <h3>{{ headline.title }}</h3>
-          <p>{{ headline.summary }}</p>
+        <div class="news-section__headline-bg" :style="{ backgroundImage: headline.image ? `url(${headline.image})` : '' }">
+          <div class="news-section__headline-overlay"></div>
+          <div class="news-section__headline-content">
+            <span class="news-section__headline-tag">头条</span>
+            <h3>{{ headline.title }}</h3>
+            <p>{{ headline.summary }}</p>
+          </div>
         </div>
       </router-link>
 
@@ -23,8 +26,8 @@
           :to="`/news/${item.slug}`"
           class="news-section__item"
         >
-          <div class="news-section__thumb">
-            <span>{{ item.title?.[0] }}</span>
+          <div class="news-section__thumb" :style="{ backgroundImage: item.image ? `url(${item.image})` : '' }">
+            <span v-if="!item.image">{{ item.title?.[0] }}</span>
           </div>
           <div class="news-section__meta">
             <h4>{{ item.title }}</h4>
@@ -76,10 +79,24 @@ const formatDate = (d) => {
     height: 100%;
     padding: 2rem;
     background: linear-gradient(135deg, rgba($neon-purple, 0.2), rgba($neon-blue, 0.1));
+    background-size: cover;
+    background-position: center;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     min-height: 320px;
+    position: relative;
+  }
+
+  &__headline-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba($bg-primary, 0.95) 0%, rgba($bg-primary, 0.6) 50%, transparent 100%);
+  }
+
+  &__headline-content {
+    position: relative;
+    z-index: 1;
   }
 
   &__headline-tag {
@@ -120,6 +137,8 @@ const formatDate = (d) => {
     height: 60px;
     flex-shrink: 0;
     background: linear-gradient(135deg, rgba($neon-blue, 0.3), rgba($neon-purple, 0.2));
+    background-size: cover;
+    background-position: center;
     display: flex;
     align-items: center;
     justify-content: center;

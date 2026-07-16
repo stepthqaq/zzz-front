@@ -11,7 +11,6 @@
           </div>
           <h1 class="character-hero__name">{{ character.name }}</h1>
           <div class="character-hero__name-en">{{ character.name_en || character.name.toUpperCase() }}</div>
-          <div class="character-hero__quote" v-if="character.quote">{{ character.quote }}</div>
           <div class="character-hero__tags">
             <span class="character-hero__tag character-hero__tag--attribute" :class="attrBgClass">
               {{ character.attribute }}
@@ -65,14 +64,6 @@
             <div class="character-stat__label">推荐音擎</div>
             <div class="character-stat__value">{{ character.weapon_rec || '暂无' }}</div>
           </div>
-          <div class="character-stat">
-            <div class="character-stat__label">出生日期</div>
-            <div class="character-stat__value">{{ character.birthday || '暂无' }}</div>
-          </div>
-          <div class="character-stat">
-            <div class="character-stat__label">身高</div>
-            <div class="character-stat__value">{{ character.height || '暂无' }}</div>
-          </div>
         </div>
       </div>
     </section>
@@ -104,7 +95,8 @@
             class="character-skill"
           >
             <div class="character-skill__icon">
-              <img :src="skill.image" :alt="skill.name" />
+              <img v-if="skill.image" :src="skill.image" :alt="skill.name" />
+              <span v-else>{{ skill.key === 'normal' ? 'N' : skill.key === 'heavy' ? 'H' : skill.key === 'special' ? 'S' : skill.key === 'ultimate' ? 'U' : skill.key === 'dodge' ? 'D' : skill.key === 'chain' ? 'C' : skill.key === 'core' ? 'K' : '?' }}</span>
             </div>
             <div class="character-skill__content">
               <div class="character-skill__header">
@@ -113,7 +105,7 @@
               </div>
               <div class="character-skill__desc">{{ skill.desc }}</div>
               <div v-if="skill.key === 'ultimate' && skill.animation" class="character-skill__animation">
-                <img :src="skill.animation" :alt="skill.name + '动画'" />
+                <img :src="skill.animation" :alt="skill.name + ' animation'" />
               </div>
             </div>
           </div>
@@ -225,9 +217,6 @@ const attrColor = computed(() => {
     '冰': '#00d0ff',
     '电': '#b040ff',
     '以太': '#00ff88',
-    '凛刃': '#88d4ff',
-    '风': '#88d4ff',
-    '烈霜': '#4dd0e1',
   };
   return map[character.value.attribute] || '#00d0ff';
 });
@@ -239,9 +228,6 @@ const attrBgClass = computed(() => {
     '冰': 'attr-ice',
     '电': 'attr-thunder',
     '以太': 'attr-ether',
-    '凛刃': 'attr-frostblade',
-    '风': 'attr-wind',
-    '烈霜': 'attr-frost',
   };
   return map[character.value.attribute] || 'attr-ice';
 });
@@ -250,8 +236,7 @@ const skillsList = computed(() => {
   if (!character.value.skills) {
     return [
       { name: '普通攻击', desc: '基础攻击招式，连续攻击敌人。', type: '普通攻击', key: 'normal' },
-      { name: '冲刺攻击', desc: '快速的冲刺闪避；招式发动期间拥有无敌效果。', type: '冲刺攻击', key: 'dodge' },
-      { name: '快速支援', desc: '进入战场时即可恢复60闪能。', type: '快速支援', key: 'quick_assist' },
+      { name: '重击', desc: '蓄力后释放强力攻击，造成范围伤害。', type: '重击', key: 'heavy' },
       { name: '特殊技', desc: '消耗能量释放特殊技能。', type: '特殊技', key: 'special' },
       { name: '终结技', desc: '消耗能量释放终极技能，造成巨额伤害。', type: '终结技', key: 'ultimate' },
     ];
@@ -262,24 +247,20 @@ const skillsList = computed(() => {
   
   const typeMap = {
     normal: '普通攻击',
-    dodge: '冲刺攻击',
-    quick_assist: '快速支援',
+    heavy: '重击',
     special: '特殊技',
     ultimate: '终结技',
-    heavy: '重击',
+    dodge: '闪避',
+    quick_assist: '快速支援',
     chain: '连携技',
     core: '核心技'
   };
   
-  const skillOrder = ['normal', 'dodge', 'quick_assist', 'special', 'ultimate', 'heavy', 'chain', 'core'];
-  
-  return skillOrder
-    .filter(key => skills[key])
-    .map(key => ({
-      ...skills[key],
-      key: key,
-      type: typeMap[key] || skills[key].type || key
-    }));
+  return Object.keys(skills).map(key => ({
+    ...skills[key],
+    key: key,
+    type: typeMap[key] || skills[key].type || key
+  }));
 });
 
 const goToCharacter = (slug) => {
@@ -422,17 +403,6 @@ $gray-light: #e8e8e8;
     margin-bottom: 1.2rem;
   }
 
-  &__quote {
-    font-size: 0.9rem;
-    color: $gray-mid;
-    font-style: italic;
-    line-height: 1.8;
-    margin-bottom: 1.2rem;
-    padding-left: 1rem;
-    border-left: 2px solid $accent-pink;
-    max-width: 400px;
-  }
-
   &__tags {
     display: flex;
     gap: 0.75rem;
@@ -458,7 +428,6 @@ $gray-light: #e8e8e8;
       &.attr-ice { background: rgba(0,150,200,0.1); color: #0088aa; border-color: rgba(0,150,200,0.3); }
       &.attr-thunder { background: rgba(150,50,200,0.1); color: #8833aa; border-color: rgba(150,50,200,0.3); }
       &.attr-ether { background: rgba(0,180,100,0.1); color: #00aa55; border-color: rgba(0,180,100,0.3); }
-      &.attr-frostblade { background: rgba(136,212,255,0.1); color: #0088cc; border-color: rgba(136,212,255,0.3); }
     }
 
     &--role {
@@ -668,19 +637,23 @@ $gray-light: #e8e8e8;
     font-size: 0.85rem;
     color: $gray-mid;
     line-height: 1.6;
-    margin-bottom: 0.75rem;
   }
 
   &__animation {
-    margin-top: 0.5rem;
-    border-radius: 8px;
+    margin-top: 1rem;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 12px;
+    border: 2px solid rgba($accent-pink, 0.3);
     overflow: hidden;
-    border: 1px solid $gray-light;
+    aspect-ratio: 1000 / 600;
+    max-height: 300px;
+    max-width: 600px;
 
     img {
       width: 100%;
-      max-height: 300px;
-      object-fit: contain;
+      height: 100%;
+      object-fit: cover;
       display: block;
     }
   }
