@@ -3,18 +3,9 @@
     <div class="nav__inner">
       <router-link to="/" class="nav__logo">
         <div class="nav__logo-icon">
-          <svg viewBox="0 0 48 48" fill="none">
-            <rect x="4" y="4" width="18" height="18" fill="#00d0ff"/>
-            <rect x="26" y="4" width="18" height="18" fill="#b040ff"/>
-            <rect x="4" y="26" width="18" height="18" fill="#ff3e80"/>
-            <rect x="26" y="26" width="18" height="18" fill="#00ff88"/>
-            <rect x="10" y="10" width="6" height="6" fill="#0a0a0f"/>
-            <rect x="32" y="10" width="6" height="6" fill="#0a0a0f"/>
-            <rect x="10" y="32" width="6" height="6" fill="#0a0a0f"/>
-            <rect x="32" y="32" width="6" height="6" fill="#0a0a0f"/>
-          </svg>
+          <img src="https://fastcdn.mihoyo.com/static-resource-v2/2024/04/02/af9fd2ec764d0af9c63b9762e6b32ef0_77819233022176362.png" alt="绝区零" />
         </div>
-        <span class="nav__logo-text">ZZZ</span>
+        <span class="nav__logo-text">绝区零</span>
       </router-link>
 
       <nav class="nav__menu">
@@ -37,7 +28,7 @@
           </svg>
           登录
         </button>
-        <a href="https://download.mihoyo.com/zzz/pc/latest" target="_blank" class="nav__btn nav__btn--primary">
+        <a href="https://download-porter.hoyoverse.com/download-porter/2026/05/29/ZenlessZoneZero_setup_202605091625.exe?trace_key=ZenlessZoneZero_install_ua_789c52ca1be3" target="_blank" class="nav__btn nav__btn--primary">
           <svg viewBox="0 0 20 20" class="nav__btn-icon">
             <path d="M3 10h10v2H3v-2zm14-4v8h2V6h-2zm-7 4h4v2h-4v-2zm-7 0h4v2H3v-2z" fill="currentColor"/>
           </svg>
@@ -64,7 +55,7 @@
       </router-link>
       <div class="nav__mobile-actions">
         <button class="nav__btn nav__btn--ghost" @click="$emit('login'); menuOpen = false">登录</button>
-        <a href="https://download.mihoyo.com/zzz/pc/latest" target="_blank" class="nav__btn nav__btn--primary">立即下载</a>
+        <a href="https://download-porter.hoyoverse.com/download-porter/2026/05/29/ZenlessZoneZero_setup_202605091625.exe?trace_key=ZenlessZoneZero_install_ua_789c52ca1be3" target="_blank" class="nav__btn nav__btn--primary">立即下载</a>
       </div>
     </div>
   </header>

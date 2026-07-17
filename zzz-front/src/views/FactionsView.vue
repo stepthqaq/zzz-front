@@ -98,27 +98,34 @@ onMounted(async () => {
 </script>
 
 <style lang="scss" scoped>
+@use '@/assets/styles/variables' as *;
+
 .factions-view {
   min-height: 100vh;
-  background: #f8f8f8;
+  background: $bg-primary;
 }
 
 .factions-hero {
   padding: 80px 20px 40px;
   text-align: center;
-  background: #ffffff;
+  background: $bg-secondary;
 }
 
 .factions-hero__title {
-  font-size: 2.5rem;
+  font-family: $font-display;
+  font-size: clamp(2rem, 5vw, 3.5rem);
   font-weight: 700;
-  color: #1a1a1a;
+  font-style: italic;
+  transform: skewX($skew-angle);
+  color: $text-primary;
+  text-shadow: -3px 0 $neon-pink, 3px 0 $neon-blue;
+  letter-spacing: 0.05em;
   margin-bottom: 10px;
 }
 
 .factions-hero__desc {
   font-size: 1.1rem;
-  color: #666;
+  color: $text-muted;
 }
 
 .factions-list {
@@ -146,13 +153,13 @@ onMounted(async () => {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: #fff;
+  background: $bg-card;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   flex-shrink: 0;
-  border: 1px solid #e8e8e8;
+  border: 1px solid $border-white;
 }
 
 .faction-header__icon {
@@ -169,7 +176,7 @@ onMounted(async () => {
   justify-content: center;
   font-size: 1.5rem;
   font-weight: 700;
-  color: #999;
+  color: $text-muted;
 }
 
 .faction-header__info {
@@ -180,19 +187,19 @@ onMounted(async () => {
 .faction-header__name {
   font-size: 1.3rem;
   font-weight: 700;
-  color: #1a1a1a;
+  color: $text-primary;
   margin-bottom: 4px;
 }
 
 .faction-header__desc {
   font-size: 0.85rem;
-  color: #999;
+  color: $text-muted;
 }
 
 .faction-header__line {
   flex: 3;
   height: 1px;
-  background: #ff6b9d;
+  background: linear-gradient(90deg, $neon-pink, $neon-purple, $neon-blue);
   min-width: 200px;
 }
 
@@ -204,7 +211,7 @@ onMounted(async () => {
 
 .faction-character-card {
   width: calc((100% - 48px) / 4);
-  background: #fff;
+  background: rgba($bg-secondary, 0.5);
   border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
@@ -214,13 +221,13 @@ onMounted(async () => {
 
   &:hover {
     transform: translateY(-6px);
-    border-color: #ff6b9d;
-    box-shadow: 0 12px 32px rgba(255, 107, 157, 0.15);
+    border-color: $neon-pink;
+    box-shadow: 0 12px 32px rgba($neon-pink, 0.15);
   }
 
   &.is-active {
-    border-color: #ff6b9d;
-    box-shadow: 0 8px 24px rgba(255, 107, 157, 0.2);
+    border-color: $neon-pink;
+    box-shadow: 0 8px 24px rgba($neon-pink, 0.2);
   }
 }
 
@@ -228,7 +235,7 @@ onMounted(async () => {
   width: 100%;
   padding-top: 145%;
   position: relative;
-  background: #f5f5f5;
+  background: $bg-secondary;
   overflow: hidden;
 }
 
@@ -244,7 +251,7 @@ onMounted(async () => {
 .faction-character-card__name {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #1a1a1a;
+  color: $text-primary;
   text-align: center;
   padding: 10px 10px 5px;
 }
@@ -260,8 +267,8 @@ onMounted(async () => {
   font-size: 0.72rem;
   padding: 3px 10px;
   border-radius: 4px;
-  background: #f5f5f5;
-  color: #999;
+  background: rgba($neon-blue, 0.15);
+  color: $neon-blue;
 }
 
 @media (max-width: 1200px) {

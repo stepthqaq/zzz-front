@@ -34,8 +34,9 @@ import { getNewsList } from '@/api/news';
 const newsList = ref([]);
 
 const newsImages = [
-  'https://fastcdn.mihoyo.com/content-v2/nap/165191/ba077dc576b7a7780a8ef4f820388c1f_977848079253024886.png',
+  'https://fastcdn.mihoyo.com/content-v2/nap/165139/d23664561b9cb1c86918cdcdc35b18d3_2811863415342396044.png',
   'https://fastcdn.mihoyo.com/content-v2/nap/165199/9f736f603f12fd5b51950ea508cb0ad7_8278604586890872762.png',
+  'https://fastcdn.mihoyo.com/content-v2/nap/165191/ba077dc576b7a7780a8ef4f820388c1f_977848079253024886.png',
   'https://fastcdn.mihoyo.com/content-v2/nap/165174/f597e97041402ce90be830a08de927d4_6370811728131673146.png',
   'https://fastcdn.mihoyo.com/content-v2/nap/164712/faf7272cb9a015565514860fc6f66634_1794194165356325946.png',
   'https://fastcdn.mihoyo.com/content-v2/nap/164825/4c61aabdf5b98b37a1aef92dfeb32d9f_2746153385896587274.jpeg',
@@ -44,7 +45,7 @@ const newsImages = [
   'https://fastcdn.mihoyo.com/content-v2/nap/164750/0fd9169304b6dbe915c784b58f5db55a_7863443653409836925.jpeg'
 ];
 
-const labels = ['版本前瞻', '联动活动', '联名活动', '版本更新', '限时活动', '新角色', '版本活动', '福利活动'];
+const labels = ['版本活动', '联动活动', '版本前瞻', '联名活动', '版本更新', '限时活动', '新角色', '版本活动', '福利活动'];
 
 const newsWithImages = ref([]);
 
@@ -75,28 +76,30 @@ onMounted(async () => {
 
 const getDefaultTitle = (index) => {
   const titles = [
-    '《绝区零》3.1版本「漫长的告别」前瞻特别节目预告',
+    '《绝区零》「嗯呢快乐!」',
     'KFC × 绝区零联动：「天使」降临 美味OnAir!',
+    '《绝区零》3.1版本「漫长的告别」前瞻特别节目预告',
     '雅迪 × 绝区零联名正式开启!高能进击，骑遇新艾利都!',
+    '代理人档案：维琳娜',
     '《绝区零》3.0版本「某个梦游者的自白」',
-    '空洞探索活动即将开启',
-    '全新代理人即将登场',
-    '限时挑战活动开启',
-    '登录福利活动进行中'
+    '代理人档案：诺姆·霍洛维尔',
+    '新艾利都城市探索指南',
+    '夏日活动「霓虹夜曲」火热进行中'
   ];
   return titles[index] || `资讯 ${index + 1}`;
 };
 
 const getDefaultSummary = (index) => {
   const summaries = [
-    '亲爱的绳匠，《绝区零》3.1版本前瞻特别节目，将于7月17日19:30正式播出!',
+    '绳匠先启！给新艾利都的大家！',
     'KFC联动活动正式开启，限定奖励等你获取',
+    '亲爱的绳匠，《绝区零》3.1版本前瞻特别节目，将于7月17日19:30正式播出!',
     '雅迪x绝区零「骑行委托计划」正式上线',
+    '罗斯凯利法·外务省重局首席联络员',
     '全新版本正式上线，天空岛篇章开启',
-    '深入空洞，探索未知，丰厚奖励等你来拿',
-    '新艾利都迎来新的伙伴!',
-    '展示你的实力，赢取限定奖励',
-    '每日登录即可领取丰厚奖励'
+    '罗斯凯利法·外务筹策局的火属性击破代理人',
+    '空洞外的都市同样精彩',
+    '限定关卡与奖励等你来拿'
   ];
   return summaries[index] || '更多详情请点击查看';
 };
