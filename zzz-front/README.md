@@ -2,6 +2,8 @@
 
 绝区零（Zenless Zone Zero）游戏的前端角色展示网站，使用 Vue3 + Vite + SCSS 构建。
 
+**🌐 在线访问**: https://zzz-frontend.netlify.app
+
 ## 功能特性
 
 - 🎭 **角色展示** - 展示游戏中56位角色的详细信息
